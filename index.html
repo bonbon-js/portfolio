@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Hoàng Hiệp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        :root {
+            --primary: #6366f1;
+            --bg: #0f172a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+
+        .glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Hiệu ứng Typing */
+        .typing-text::after {
+            content: "|";
+            margin-left: 5px;
+            animation: blink 0.7s infinite;
+            color: var(--primary);
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .featured-project {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.4), rgba(15, 23, 42, 0.2));
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .featured-project:hover {
+            border-color: var(--primary);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.4);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.3) 0%, rgba(15, 23, 42, 1) 100%);
+            z-index: 1;
+        }
+
+        .contact-item {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--primary);
+            transform: scale(1.02);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    </style>
+</head>
+<body class="selection:bg-indigo-500 selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass border-b-0">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold tracking-tighter text-white">HOANGHIEP</a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#about" class="hover:text-indigo-400 transition">Giới thiệu</a>
+                <a href="#projects" class="hover:text-indigo-400 transition">Dự án</a>
+                <a href="#contact" class="hover:text-indigo-400 transition">Liên hệ</a>
+            </div>
+            <button class="md:hidden text-2xl text-white"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center overflow-hidden">
+        <div class="hero-bg">
+            <img src="hiep.jpg" alt="Profile Background" onerror="this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=1974&auto=format&fit=crop'">
+        </div>
+        <div class="hero-overlay"></div>
+
+        <div class="max-w-7xl mx-auto px-6 md:px-12 z-10 w-full relative">
+            <div class="max-w-3xl space-y-6">
+                <h1 class="text-6xl md:text-9xl font-bold tracking-tight text-white leading-none">
+                    Hoàng Hiệp
+                </h1>
+                <div class="text-2xl md:text-3xl font-medium text-slate-100 flex items-center gap-3">
+                    <span>I'm</span>
+                    <span id="typing" class="typing-text text-indigo-400"></span>
+                </div>
+                <div class="w-20 h-1.5 bg-indigo-500 rounded-full"></div>
+                <p class="text-slate-300 text-lg md:text-xl leading-relaxed max-w-xl pt-2">
+                    Kiến tạo các giải pháp số đột phá. Tôi tập trung vào việc xây dựng những ứng dụng web hiệu năng cao với trải nghiệm người dùng tối ưu.
+                </p>
+                <div class="flex items-center space-x-6 pt-8">
+                    <a href="#projects" class="px-10 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg shadow-2xl transition-all">
+                        Xem dự án chính
+                    </a>
+                    <div class="flex space-x-5">
+                        <a href="https://www.instagram.com/_hnghipnak?igsh=MTIwam4xYXNsNzR1dw==" class="text-slate-400 hover:text-white transition-all text-2xl"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/hoangg.hiep.825837" target="_blank" class="text-slate-400 hover:text-white transition-all text-2xl"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 px-6 bg-[#0f172a] relative z-20">
+        <div class="max-w-4xl mx-auto space-y-10">
+            <div class="flex items-center gap-4">
+                <h2 class="text-4xl font-bold text-white uppercase tracking-wider">Về tôi</h2>
+                <div class="h-px flex-1 bg-white/10"></div>
+            </div>
+            <p class="text-slate-400 text-xl leading-relaxed">
+                Tôi là một lập trình viên web luôn đặt trải nghiệm người dùng làm trọng tâm. Với sự hiểu biết sâu sắc về các công nghệ hiện đại, tôi không chỉ viết code mà còn tạo ra giải pháp giúp thương hiệu của bạn tỏa sáng trên không gian số.
+            </p>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-32 px-6 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-bold mb-4 uppercase tracking-widest text-white">Dự án tâm huyết</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto text-lg">Khám phá sản phẩm tiêu biểu nhất mà tôi đã dành nhiều thời gian nghiên cứu và phát triển.</p>
+            </div>
+
+            <!-- Single Massive Project -->
+            <div class="featured-project rounded-3xl overflow-hidden group">
+                <div class="grid lg:grid-cols-2">
+                    <div class="h-[400px] lg:h-auto overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=2070&auto=format&fit=crop" alt="Dự án tiêu biểu" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        <div class="absolute inset-0 bg-indigo-900/10 group-hover:bg-transparent transition-all"></div>
+                    </div>
+                    <div class="p-8 md:p-14 space-y-6 bg-slate-800/20">
+                        <div class="flex justify-between items-start">
+                            <span class="text-indigo-500 font-bold tracking-widest text-sm uppercase">Featured Work</span>
+                            <div class="flex space-x-4">
+                                <a href="https://bonbonstore.online/" class="text-indigo-400 hover:text-white"><i class="fas fa-external-link-alt text-xl"></i></a>
+                            </div>
+                        </div>
+                        <h3 class="text-4xl md:text-5xl font-bold text-white group-hover:text-indigo-400 transition">BonBon Store</h3>
+                        
+                        <div class="space-y-4">
+                            <p class="text-slate-300 text-xl leading-relaxed italic border-l-4 border-indigo-500 pl-6">
+                                Hệ sinh thái BonBon Store thời trang hiện đại với khả năng cá nhân hóa trải nghiệm người dùng.
+                            </p>
+                            <p class="text-slate-400 leading-relaxed text-lg">
+                                BonBon Store là một ứng dụng Fullstack được thiết kế để xử lý hàng ngàn sản phẩm với hiệu năng tối ưu. Tôi đã xây dựng hệ thống để đảm bảo SEO tốt nhất và tích hợp giúp người dùng duyệt sản phẩm không bị gián đoạn.
+                            </p>
+                            <ul class="text-slate-400 space-y-2 text-md">
+                                <li class="flex items-center gap-2"><i class="fas fa-check text-indigo-500"></i> Quản lý giỏ hàng & Thanh toán COD</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-check text-indigo-500"></i> CMS tùy chỉnh cho Admin: Quản lý kho, đơn hàng</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-check text-indigo-500"></i> Hệ thống lọc thông minh theo kích thước, màu sắc và giá</li>
+                            </ul>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 pt-6">
+                            <span class="bg-indigo-500/10 text-indigo-400 px-5 py-2 rounded-full text-sm font-semibold border border-indigo-500/20">HTML5</span>
+                            <span class="bg-indigo-500/10 text-indigo-400 px-5 py-2 rounded-full text-sm font-semibold border border-indigo-500/20">CSS3</span>
+                            <span class="bg-indigo-500/10 text-indigo-400 px-5 py-2 rounded-full text-sm font-semibold border border-indigo-500/20">PHP</span>
+                            <span class="bg-indigo-500/10 text-indigo-400 px-5 py-2 rounded-full text-sm font-semibold border border-indigo-500/20">MYSQL</span>
+                            <span class="bg-indigo-500/10 text-indigo-400 px-5 py-2 rounded-full text-sm font-semibold border border-indigo-500/20">FIGMA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 px-6 bg-[#0f172a]">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-bold uppercase tracking-widest text-white mb-6">Liên hệ</h2>
+                <div class="w-24 h-1 bg-indigo-500 mx-auto"></div>
+                <p class="text-slate-400 mt-8 text-xl">
+                    Hãy kết nối để cùng thảo luận về ý tưởng của bạn.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <a href="mailto:phamvanhiep210306@gmail.com" class="contact-item p-10 rounded-3xl group">
+                    <div class="w-20 h-20 rounded-2xl bg-indigo-500/10 flex items-center justify-center text-indigo-500 mx-auto mb-6 group-hover:bg-indigo-500 group-hover:text-white transition-all transform group-hover:rotate-6">
+                        <i class="fas fa-envelope text-3xl"></i>
+                    </div>
+                    <h3 class="text-white text-xl font-bold mb-2">Email</h3>
+                    <p class="text-slate-400 text-sm break-all">phamvanhiep210306@gmail.com</p>
+                </a>
+
+                <div class="contact-item p-10 rounded-3xl group">
+                    <div class="w-20 h-20 rounded-2xl bg-indigo-500/10 flex items-center justify-center text-indigo-500 mx-auto mb-6 group-hover:bg-indigo-500 group-hover:text-white transition-all transform group-hover:rotate-6">
+                        <i class="fas fa-location-dot text-3xl"></i>
+                    </div>
+                    <h3 class="text-white text-xl font-bold mb-2">Địa điểm</h3>
+                    <p class="text-slate-400 text-sm">Thanh Hóa, Việt Nam</p>
+                </div>
+
+                <div class="contact-item p-10 rounded-3xl group">
+                    <div class="w-20 h-20 rounded-2xl bg-indigo-500/10 flex items-center justify-center text-indigo-500 mx-auto mb-6 group-hover:bg-indigo-500 group-hover:text-white transition-all transform group-hover:rotate-6">
+                        <i class="fas fa-circle-check text-3xl"></i>
+                    </div>
+                    <h3 class="text-white text-xl font-bold mb-2">Tình trạng</h3>
+                    <p class="text-indigo-400 text-sm font-semibold">Đang nhận dự án mới</p>
+                </div>
+            </div>
+
+            <!-- Social Footer -->
+            <div class="mt-16 flex justify-center space-x-8">
+                <a href="https://www.facebook.com/hoangg.hiep.825837" target="_blank" class="w-16 h-16 rounded-full glass flex items-center justify-center text-slate-400 hover:text-white hover:bg-[#1877F2] hover:scale-110 transition-all border border-white/5 shadow-xl">
+                    <i class="fab fa-facebook-f text-2xl"></i>
+                </a>
+                <a href="https://www.instagram.com/_hnghipnak?igsh=MTIwam4xYXNsNzR1dw==" class="w-16 h-16 rounded-full glass flex items-center justify-center text-slate-400 hover:text-white hover:bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] hover:scale-110 transition-all border border-white/5 shadow-xl">
+                    <i class="fab fa-instagram text-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center text-slate-500 text-sm border-t border-white/5">
+        <p>&copy; 2024 Hoàng Hiệp. Built with Passion.</p>
+    </footer>
+
+    <script>
+        const words = ["Web Developer", "UI/UX Designer", "Problem Solver"];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById("typing");
+
+        function type() {
+            if (!typingElement) return;
+            const currentWord = words[wordIndex];
+            
+            if (isDeleting) {
+                typingElement.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 70 : 120;
+
+            if (!isDeleting && charIndex === currentWord.length) {
+                isDeleting = true;
+                typeSpeed = 2000;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+
+        window.onload = type;
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href === "#") {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return;
+                }
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
